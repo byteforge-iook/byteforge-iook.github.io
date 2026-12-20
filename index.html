@@ -3,56 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Netflix 同户验证的设备与 IP 判定：误触发自查清单</title>
-<meta name="description" content="从设备类型、出口 IP、出现频率三个信号拆解 Netflix 同户验证为什么会误触发，附一份触发前后的自查记录清单。">
+<title>奈飞合租平台推荐 2027：4家价格、首付与优惠码对比</title>
+<meta name="description" content="2027年奈飞（Netflix）合租拼车平台横向对比：环球巴士、银河录像局、爆米花、奈飞小铺的月费、起售周期、首次付款和优惠码 pc9527 一次看清，先算首付再上车。">
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#1f2328;max-width:760px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:28px;line-height:1.35}h2{font-size:20px;margin-top:36px}table{border-collapse:collapse;width:100%;margin:16px 0}
-th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;font-size:15px}th{background:#f6f8fa}
-code{background:#f6f8fa;padding:1px 5px;border-radius:4px}.note{color:#57606a;font-size:14px}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:#17202a;background:#f7f8f7;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:#123332;color:#fff;padding:56px 0 44px}
+header .kicker{color:#9fd8cb;font-size:14px;letter-spacing:.12em}
+h1{font-size:34px;line-height:1.3;margin:12px 0}
+header p{color:#d7e6e2;max-width:720px;margin:0}
+.coupon{margin-top:26px;background:#fff;color:#17202a;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.coupon b{font-size:22px;letter-spacing:.06em}
+.coupon button{background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:16px;cursor:pointer}
+section{padding:38px 0 6px}
+h2{font-size:24px;margin:0 0 8px}
+.sub{color:#5b6b66;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e2e8e5;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.card .tag{align-self:flex-start;background:#e6f4f0;color:#0e7c66;border-radius:999px;padding:2px 10px;font-size:13px}
+.card h3{margin:12px 0 4px;font-size:20px}
+.price{font-size:26px;font-weight:700}.price small{font-size:14px;color:#5b6b66;font-weight:400}
+.card ul{margin:10px 0 16px;padding-left:18px;color:#3d4a45;font-size:15px}
+.card a{margin-top:auto;text-align:center;background:#123332;color:#fff;text-decoration:none;border-radius:10px;padding:11px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+th,td{border-bottom:1px solid #e6ebe8;padding:12px 14px;text-align:left}
+th{background:#eef4f1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:#fff;border:1px solid #e2e8e5;border-radius:16px;padding:20px}
+.step b{color:#0e7c66}
+details{background:#fff;border:1px solid #e2e8e5;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:44px;padding:28px 0 48px;color:#5b6b66;font-size:14px;border-top:1px solid #e2e8e5}
+@media(max-width:640px){h1{font-size:27px}th,td{padding:9px 8px;font-size:14px}}
 </style>
 </head>
 <body>
-<h1>Netflix 同户验证的设备与 IP 判定：误触发自查清单</h1>
-<p class="note">字节工坊笔记 · 记录流媒体与网络工具的使用排查 · 更新于 2026-12-20</p>
+<header>
+<div class="wrap">
+<div class="kicker">字节工坊笔记 · 流媒体订阅实测记录</div>
+<h1>奈飞合租平台推荐 2027<br>先算首付，再谈月费</h1>
+<p>四家主流 Netflix 合租拼车平台放在一起比：月费只差几块钱，第一次要掏的钱却能差出三倍。环球巴士和爆米花可以先买1个月试水，奈飞小铺2个月起，银河录像局3个月起。第一次合租，先选门槛低的验证稳定性，再考虑长期方案。</p>
+<div class="coupon">
+<div>通用优惠码 <b>pc9527</b><br><span style="color:#5b6b66;font-size:14px">环球巴士、银河录像局、奈飞小铺结算时填入；爆米花单月直付</span></div>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('pc9527');this.textContent='已复制 pc9527'">复制优惠码</button>
+</div>
+</div>
+</header>
 
-<p>「您的设备不在此 Netflix 同户」这类提示，很多人第一反应是账号出问题了。其实它更像一次身份核对：系统没能确认这台设备属于户主的家庭网络，于是要求验证。理解它在看什么信号，比反复点界面上的选项有用得多。这篇只拆判定逻辑和自查方法，不讲具体账号的操作步骤。</p>
+<section class="wrap">
+<h2>四家平台一览</h2>
+<p class="sub">价格为2026年12月核验的公开参考价，实际以各平台结算页为准。</p>
+<div class="cards">
+<div class="card"><span class="tag">1个月试水</span><h3>环球巴士 GoingBus</h3>
+<div class="price">¥29.99<small> /月起</small></div>
+<ul><li>1个月起售，首付最低一档</li><li>优惠码 pc9527 首单有折扣</li><li>覆盖 Netflix、Spotify、AI工具</li></ul>
+<a href="https://cn.goingbus.com/buy?s=5qQL9AflFa" rel="nofollow sponsored" target="_blank">去环球巴士看看</a></div>
 
-<h2>系统大致在看三个信号</h2>
+<div class="card"><span class="tag">长期省事</span><h3>银河录像局</h3>
+<div class="price">¥31.35<small> /月起</small></div>
+<ul><li>3个月起售，首付约 ¥94.05</li><li>优惠码 pc9527 结算立减</li><li>影音与 AI 订阅一站配齐</li></ul>
+<a href="https://yhlxj.com/5e5kT" rel="nofollow sponsored" target="_blank">去银河录像局看看</a></div>
+
+<div class="card"><span class="tag">单月最低价</span><h3>爆米花 Popcorn</h3>
+<div class="price">约 ¥25<small> /月起</small></div>
+<ul><li>支持1个月单付，无需优惠码</li><li>四家里面月费最低</li><li>适合阶段性追剧</li></ul>
+<a href="https://popcorn.plus/?i=423fd5387fd6" rel="nofollow sponsored" target="_blank">去爆米花看看</a></div>
+
+<div class="card"><span class="tag">续费可用码</span><h3>奈飞小铺 iHezu</h3>
+<div class="price">¥26<small> /月起</small></div>
+<ul><li>2个月起售，首付约 ¥52</li><li>优惠码 pc9527 新购续费都能用</li><li>合租与4K独享档位齐全</li></ul>
+<a href="https://www.ihezu.cn/?sid=dnWq7Q" rel="nofollow sponsored" target="_blank">去奈飞小铺看看</a></div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>横向对比表</h2>
+<p class="sub">月费接近时，起售周期决定试错成本。</p>
 <table>
-<tr><th>信号</th><th>它想确认什么</th><th>容易误触发的情况</th></tr>
-<tr><td>设备类型</td><td>这台设备像不像「固定在家里」的设备</td><td>电视、电视盒子长期不在户主网络出现；新设备首次登录</td></tr>
-<tr><td>出口 IP</td><td>当前网络和户主家庭网络是不是同一处</td><td>宽带重新拨号换了 IP、用了代理/VPN 节点、手机切到移动数据</td></tr>
-<tr><td>出现频率</td><td>这台设备有没有定期回到同户网络</td><td>出差旅行久未回家、设备长期离线后突然上线</td></tr>
+<tr><th>平台</th><th>参考月费</th><th>起售周期</th><th>首次付款</th><th>优惠码</th></tr>
+<tr><td>环球巴士</td><td>¥29.99</td><td>1个月</td><td>约 ¥30</td><td>pc9527</td></tr>
+<tr><td>爆米花</td><td>约 ¥25</td><td>1个月</td><td>约 ¥25</td><td>无码直付</td></tr>
+<tr><td>奈飞小铺</td><td>¥26</td><td>2个月</td><td>约 ¥52</td><td>pc9527</td></tr>
+<tr><td>银河录像局</td><td>¥31.35</td><td>3个月</td><td>约 ¥94.05</td><td>pc9527</td></tr>
 </table>
-<p>三个信号是叠加判断的：单个信号异常未必触发，几个同时对不上，验证提示就来了。这也解释了为什么同一账号手机能看、电视弹提示——电视在判定里权重更高，更像「应该在家」的设备。</p>
+</section>
 
-<h2>误触发的常见组合</h2>
-<ul>
-<li><strong>IP 变了，设备没变。</strong>家里宽带重启、运营商重新分配地址后，出口 IP 和之前记录的不一致，固定设备最先被问。</li>
-<li><strong>设备换了，IP 没变。</strong>新电视、新盒子首次登录，系统没有它的历史记录，先验证一次再说。</li>
-<li><strong>位置跳变。</strong>短时间内在两个城市或两个节点之间切换，出现频率和位置同时异常。</li>
-<li><strong>长期离线后回归。</strong>设备关机几周再打开，历史记录过期，重新走一遍确认。</li>
-</ul>
+<section class="wrap">
+<h2>新手上车三步</h2>
+<p class="sub">第一次合租，顺序比选哪家更重要。</p>
+<div class="steps">
+<div class="step"><b>第一步 · 先短周期</b><p>只买1–3个月，确认节点、画质和同户验证都正常，再续费。不要一上来冲年付。</p></div>
+<div class="step"><b>第二步 · 结算填码</b><p>在优惠码输入框填 pc9527 并点应用，看到金额立减后再付款；爆米花直接单月付款。</p></div>
+<div class="step"><b>第三步 · 只进自己的车位</b><p>按平台给的车位号和 PIN 登录，不改账号密码，不进别人的观看记录。</p></div>
+</div>
+</section>
 
-<h2>自查清单：先记录，再动手</h2>
-<p>触发时先花一分钟记下这五项，后面无论自己排查还是找客服，都能少走弯路：</p>
-<ol>
-<li>触发的设备（电视 / 手机 / 电脑）和具体型号；</li>
-<li>触发时间，以及当时用的网络（家庭宽带 / 移动数据 / 代理节点，节点地区）；</li>
-<li>最近有没有换过设备、重启过路由器、换过节点；</li>
-<li>其他设备同一时间是否正常（能区分是单设备问题还是整账号问题）；</li>
-<li>提示原文截图，不要只记个大概。</li>
-</ol>
-<p>一个简单的判读方法：如果只有一台固定设备触发、其他设备正常，多半是设备与 IP 信号对不上；如果所有设备同时触发，先怀疑网络出口或账号层面的变化。</p>
+<section class="wrap">
+<h2>常见问题</h2>
+<p class="sub">下单前最常被问的几个问题。</p>
+<details><summary>合租和自己订官方版有什么区别？</summary><p>合租是多人分摊一个高级版账号的不同车位，每人有独立的观看记录和 PIN，月费约为官方美区价的五分之一。代价是账号由平台管理，偶尔会遇到同户验证，需要按平台指引处理。</p></details>
+<details><summary>为什么月费差不多，首付差这么多？</summary><p>起售周期不同：1个月起售的平台首付就是一个月钱，3个月起售的要一次付清一季度。长期看月均接近，但试错成本差三倍。</p></details>
+<details><summary>优惠码 pc9527 哪几家能用？</summary><p>环球巴士、银河录像局、奈飞小铺三家结算时填入即可，具体折扣以结算页显示为准；爆米花是单月直付价，不参与优惠码。</p></details>
+<details><summary>提示「设备不在同户」怎么办？</summary><p>多半是设备、出口 IP 和出现频率三个信号对不上触发的验证。先记录触发设备、时间和网络，再按平台指引走验证，不要乱点「更新同户」。更完整的排查记录整理在 <a href="https://naifeipc.com/">naifeipc.com</a>。</p></details>
+</section>
 
-<h2>不要做的「实验」</h2>
-<ul>
-<li>不要在没弄清账号归属时点「更新同户」——那是户主搬家换网络时用的，会改动整个账号的同户设定。</li>
-<li>不要连续反复输验证码或反复登录登出，频繁失败只会让判定更严格。</li>
-<li>不要为了「测试」频繁切换节点地区，位置跳变本身就是触发因素之一。</li>
-</ul>
-
-<p>把信号和记录理清之后，剩下的就是按账号类型走对应的验证路径。更多流媒体与网络工具的排查记录，整理在 <a href="https://naifeipc.com/">naifeipc.com</a>。</p>
+<footer><div class="wrap">
+<p>字节工坊笔记 · 记录流媒体与网络工具的使用心得。本页价格为公开参考价并定期核验，实际价格、折扣与套餐内容以各平台结算页为准；合租服务由各平台提供，本站不参与账号交付与售后。</p>
+<p>更新于 2026-12-20</p>
+</div></footer>
 </body>
 </html>
