@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix 同户验证的设备与 IP 判定：误触发自查清单</title>
+<meta name="description" content="从设备类型、出口 IP、出现频率三个信号拆解 Netflix 同户验证为什么会误触发，附一份触发前后的自查记录清单。">
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#1f2328;max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.35}h2{font-size:20px;margin-top:36px}table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;font-size:15px}th{background:#f6f8fa}
+code{background:#f6f8fa;padding:1px 5px;border-radius:4px}.note{color:#57606a;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Netflix 同户验证的设备与 IP 判定：误触发自查清单</h1>
+<p class="note">字节工坊笔记 · 记录流媒体与网络工具的使用排查 · 更新于 2026-12-20</p>
+
+<p>「您的设备不在此 Netflix 同户」这类提示，很多人第一反应是账号出问题了。其实它更像一次身份核对：系统没能确认这台设备属于户主的家庭网络，于是要求验证。理解它在看什么信号，比反复点界面上的选项有用得多。这篇只拆判定逻辑和自查方法，不讲具体账号的操作步骤。</p>
+
+<h2>系统大致在看三个信号</h2>
+<table>
+<tr><th>信号</th><th>它想确认什么</th><th>容易误触发的情况</th></tr>
+<tr><td>设备类型</td><td>这台设备像不像「固定在家里」的设备</td><td>电视、电视盒子长期不在户主网络出现；新设备首次登录</td></tr>
+<tr><td>出口 IP</td><td>当前网络和户主家庭网络是不是同一处</td><td>宽带重新拨号换了 IP、用了代理/VPN 节点、手机切到移动数据</td></tr>
+<tr><td>出现频率</td><td>这台设备有没有定期回到同户网络</td><td>出差旅行久未回家、设备长期离线后突然上线</td></tr>
+</table>
+<p>三个信号是叠加判断的：单个信号异常未必触发，几个同时对不上，验证提示就来了。这也解释了为什么同一账号手机能看、电视弹提示——电视在判定里权重更高，更像「应该在家」的设备。</p>
+
+<h2>误触发的常见组合</h2>
+<ul>
+<li><strong>IP 变了，设备没变。</strong>家里宽带重启、运营商重新分配地址后，出口 IP 和之前记录的不一致，固定设备最先被问。</li>
+<li><strong>设备换了，IP 没变。</strong>新电视、新盒子首次登录，系统没有它的历史记录，先验证一次再说。</li>
+<li><strong>位置跳变。</strong>短时间内在两个城市或两个节点之间切换，出现频率和位置同时异常。</li>
+<li><strong>长期离线后回归。</strong>设备关机几周再打开，历史记录过期，重新走一遍确认。</li>
+</ul>
+
+<h2>自查清单：先记录，再动手</h2>
+<p>触发时先花一分钟记下这五项，后面无论自己排查还是找客服，都能少走弯路：</p>
+<ol>
+<li>触发的设备（电视 / 手机 / 电脑）和具体型号；</li>
+<li>触发时间，以及当时用的网络（家庭宽带 / 移动数据 / 代理节点，节点地区）；</li>
+<li>最近有没有换过设备、重启过路由器、换过节点；</li>
+<li>其他设备同一时间是否正常（能区分是单设备问题还是整账号问题）；</li>
+<li>提示原文截图，不要只记个大概。</li>
+</ol>
+<p>一个简单的判读方法：如果只有一台固定设备触发、其他设备正常，多半是设备与 IP 信号对不上；如果所有设备同时触发，先怀疑网络出口或账号层面的变化。</p>
+
+<h2>不要做的「实验」</h2>
+<ul>
+<li>不要在没弄清账号归属时点「更新同户」——那是户主搬家换网络时用的，会改动整个账号的同户设定。</li>
+<li>不要连续反复输验证码或反复登录登出，频繁失败只会让判定更严格。</li>
+<li>不要为了「测试」频繁切换节点地区，位置跳变本身就是触发因素之一。</li>
+</ul>
+
+<p>把信号和记录理清之后，剩下的就是按账号类型走对应的验证路径。更多流媒体与网络工具的排查记录，整理在 <a href="https://naifeipc.com/">naifeipc.com</a>。</p>
+</body>
+</html>
